@@ -11,6 +11,7 @@
 ## Verificado
 - tests/DelayTests.cpp en Linux y Windows
 - pluginval nivel 5 en Windows
+- Instalador (installer/LaPautaDelay.iss): instalacion silenciosa comprobada en CI; sin firma digital
 - Capturas de la interfaz en la rama `capturas`
 
 ## Falta
