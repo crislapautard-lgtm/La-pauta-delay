@@ -3,7 +3,8 @@
 ## Fase 1: base del delay
 Hecho: Time (1-2000 ms), Feedback (0-95 %), Dry/Wet, interfaz propia basica, guardado de ajustes.
 Pruebas locales: tests/DelayTests.cpp pasa en Linux.
-Pendiente de confirmar: compilacion en Windows y pluginval (GitHub Actions); prueba en un DAW.
+Verificado en Windows (GitHub Actions): compila, pasan las pruebas y pluginval nivel 5.
+Pendiente: probarlo en un DAW (sonido e interfaz).
 
 ## Siguientes fases
 2. Sincronia con el tempo (BPM / Host) y Tap
