@@ -3,16 +3,18 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "PluginProcessor.h"
 
-// Aspecto propio: fondo grafito y acento turquesa
+// Aspecto clasico: madera, marfil y perillas de baquelita
 class PautaLook : public juce::LookAndFeel_V4
 {
 public:
     PautaLook();
     void drawRotarySlider (juce::Graphics&, int x, int y, int w, int h, float pos,
                            float startAngle, float endAngle, juce::Slider&) override;
+    juce::Font getTextButtonFont (juce::TextButton&, int) override;
+    juce::Font getComboBoxFont (juce::ComboBox&) override;
 };
 
-// Todo se dibuja a 780x400; el editor solo escala este panel
+// Todo se dibuja a 820x456; el editor solo escala este panel
 class DelayPanel : public juce::Component, private juce::Timer
 {
 public:
@@ -43,6 +45,7 @@ private:
     };
 
     void timerCallback() override;
+    void paintMeter (juce::Graphics&, juce::Rectangle<float>);
     void addKnob (Knob&, const char* id, const juce::String& name, const juce::String& suffix);
     void addToggle (Toggle&, const char* id, const juce::String& name);
     void addChoice (Choice&, const char* id);
