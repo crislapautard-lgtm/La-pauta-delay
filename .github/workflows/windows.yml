@@ -4,10 +4,12 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Configurar
-        run: cmake -B build -A x64
+        run: cmake -B build -A x64 -DSNAPSHOT=ON
       - name: Compilar
         run: cmake --build build --config Release --parallel
       - name: Pruebas del delay
@@ -21,6 +23,22 @@ jobs:
           $p = Start-Process .\pluginval\pluginval.exe -ArgumentList "--strictness-level 5 --validate-in-process --output-dir logs --validate `"$plugin`"" -Wait -PassThru -NoNewWindow
           if (Test-Path logs) { Get-Content logs\* }
           exit $p.ExitCode
+      - name: Capturar la interfaz
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem build -Recurse -Filter Snapshot.exe | Select-Object -First 1).FullName
+          New-Item -ItemType Directory capturas | Out-Null
+          & $exe capturas/interfaz.png
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $exe capturas/interfaz-ms-dual.png alt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Location capturas
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -qm "Capturas de ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:capturas
       - uses: actions/upload-artifact@v4
         with:
           name: La-Pauta-Delay-VST3-Windows

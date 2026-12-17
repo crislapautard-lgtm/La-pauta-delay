@@ -1,6 +1,7 @@
 #pragma once
 #include <juce_audio_processors/juce_audio_processors.h>
-#include "DelayLine.h"
+#include "DelayEngine.h"
+#include "Timing.h"
 
 class LaPautaDelayProcessor : public juce::AudioProcessor
 {
@@ -30,15 +31,21 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
+    // Tiempo real de cada canal segun el modo (ms)
+    float getTimeMs (bool right) const;
+    void tap (double nowMs);
+    float readPeak() { return peak.exchange (0.0f); }
+
     juce::AudioProcessorValueTreeState state;
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
+    float value (const char* id) const { return state.getRawParameterValue (id)->load(); }
+    void setValue (const char* id, float plain);
 
-    std::atomic<float>* time = nullptr;
-    std::atomic<float>* feedback = nullptr;
-    std::atomic<float>* mix = nullptr;
-    DelayLine lines[2];
+    std::atomic<float> hostBpm { 0.0f }, peak { 0.0f };
+    timing::TapTempo tapTempo;
+    DelayEngine engine;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LaPautaDelayProcessor)
 };
