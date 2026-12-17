@@ -414,6 +414,7 @@ LaPautaDelayEditor::LaPautaDelayEditor (LaPautaDelayProcessor& p)
 {
     setLookAndFeel (&look);
     addAndMakeVisible (panel);
+    sendLookAndFeelChange();   // para que los numeros usen la tinta oscura
     setResizable (true, true);
     setResizeLimits (panelWidth * 3 / 4, panelHeight * 3 / 4, panelWidth * 2, panelHeight * 2);
     getConstrainer()->setFixedAspectRatio ((double) panelWidth / panelHeight);
