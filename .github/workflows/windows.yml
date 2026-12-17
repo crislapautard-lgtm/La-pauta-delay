@@ -1,0 +1,28 @@
+name: VST3 Windows
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -A x64
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - name: Pruebas del delay
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Validar el VST3 con pluginval
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          $plugin = "$PWD\build\LaPautaDelay_artefacts\Release\VST3\La Pauta Delay.vst3"
+          $p = Start-Process .\pluginval\pluginval.exe -ArgumentList "--strictness-level 5 --validate-in-process --output-dir logs --validate `"$plugin`"" -Wait -PassThru -NoNewWindow
+          if (Test-Path logs) { Get-Content logs\* }
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: La-Pauta-Delay-VST3-Windows
+          path: build/LaPautaDelay_artefacts/Release/VST3/
+          if-no-files-found: error
