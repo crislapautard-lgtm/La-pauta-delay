@@ -3,8 +3,8 @@
 Delay VST3 para Windows (JUCE + CMake).
 
 ## Descargar
-Pestaña **Actions** → última ejecución en verde → **La-Pauta-Delay-VST3-Windows**.
-Descomprime y copia `La Pauta Delay.vst3` en `C:\Program Files\Common Files\VST3`.
+Pestaña **Actions** → última ejecución en verde → **La-Pauta-Delay-Instalador**.
+Descomprime, ejecuta `La-Pauta-Delay-Instalador.exe` y vuelve a escanear los plugins en tu DAW.
 
 ## Estado
 Ver [PROGRESO.md](PROGRESO.md).

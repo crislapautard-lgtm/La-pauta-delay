@@ -39,6 +39,26 @@ jobs:
           git add .
           git commit -qm "Capturas de ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:capturas
+      - name: Crear el instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc installer\LaPautaDelay.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Probar el instalador
+        shell: pwsh
+        run: |
+          $p = Start-Process .\instalador\La-Pauta-Delay-Instalador.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait -PassThru
+          if ($p.ExitCode) { exit $p.ExitCode }
+          $dll = "$env:CommonProgramFiles\VST3\La Pauta Delay.vst3\Contents\x86_64-win\La Pauta Delay.vst3"
+          if (-not (Test-Path $dll)) { Write-Error "No se instalo el plugin"; exit 1 }
+          Write-Host "Instalado en $dll"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: La-Pauta-Delay-Instalador
+          path: instalador/La-Pauta-Delay-Instalador.exe
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: La-Pauta-Delay-VST3-Windows
