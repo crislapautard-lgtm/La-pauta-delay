@@ -1,17 +1,21 @@
 # Progreso
 
-## Fase 1: base del delay
-Hecho: Time (1-2000 ms), Feedback (0-95 %), Dry/Wet, interfaz propia basica, guardado de ajustes.
-Pruebas locales: tests/DelayTests.cpp pasa en Linux.
-Verificado en Windows (GitHub Actions): compila, pasan las pruebas y pluginval nivel 5.
-Pendiente: probarlo en un DAW (sonido e interfaz).
+## Hecho (v0.2.0, rama fase-1)
+- Time L/R (ms) y figuras 1/64T a 2 compases; sincronia BPM, Host o MS; Tap
+- Dual, Ping Pong, inversion de fase L/R, Feedback, Dry/Wet, Output, medidor
+- HiPass, LoPass y Link; modulacion (Depth, Rate); LoFi; color analogico 1-4
+- 6 presets (menu de la interfaz), interfaz propia redimensionable
+- Archivos: Source/DelayEngine.h (sonido), Source/Timing.h (figuras y Tap),
+  Source/Plugin*.{h,cpp}, tests/
 
-## Siguientes fases
-2. Sincronia con el tempo (BPM / Host) y Tap
-3. Ping Pong y Dual
-4. Filtros HiPass / LoPass
-5. Modulacion, LoFi y color analogico
-6. Interfaz definitiva y medidor
+## Verificado
+- tests/DelayTests.cpp en Linux y Windows
+- pluginval nivel 5 en Windows
+- Capturas de la interfaz en la rama `capturas`
+
+## Falta
+- Probarlo en un DAW: sonido, Tap, sincronia con el tempo, tamano de ventana
+- Las figuras asumen compas de 4/4; las que pasan de 12 s se parten a la mitad
 
 ## Siguiente paso
-Probar el VST3 en el DAW y empezar la fase 2.
+Ajustar segun la prueba en el DAW y unir `fase-1` con `main`.
